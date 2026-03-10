@@ -181,12 +181,13 @@ void CockVoiceAudioProcessorEditor::resized()
     const int knobRow1Y   = scale(270.0f);
     const int knobRow2Y   = scale(390.0f);
     const int toggleY     = scale(520.0f);
-    const int toggleShiftX = scale(30.0f);
+    const int toggleShiftX = scale(180.0f);
+    const int knobSpacing = scale(200.0f);
 
-    const int col1 = scale(360.0f);
-    const int col2 = scale(560.0f);
-    const int col3 = scale(760.0f);
-    const int col4 = scale(960.0f);
+    const int col1 = scale(520.0f) - toggleShiftX;
+    const int col2 = col1 + knobSpacing;
+    const int col3 = col2 + knobSpacing;
+    const int col4 = col3 + knobSpacing;
 
     knobInput.setBounds   (col1, knobRow1Y, knobDiameter, knobHeight);
     knobDrive.setBounds   (col2, knobRow1Y, knobDiameter, knobHeight);
