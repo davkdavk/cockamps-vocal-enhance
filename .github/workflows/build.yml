@@ -54,6 +54,9 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [build-linux, build-windows]
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+      actions: read
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -63,11 +66,17 @@ jobs:
         with:
           name: CockVoice-Windows-VST3
           path: artifacts/windows
+      - name: Package artifacts
+        run: |
+          cd artifacts/linux
+          zip -r ../CockVoice-Linux-VST3.zip .
+          cd ../windows
+          zip -r ../CockVoice-Windows-VST3.zip .
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            artifacts/linux/**/*.vst3
-            artifacts/windows/**/*.vst3
+            artifacts/CockVoice-Linux-VST3.zip
+            artifacts/CockVoice-Windows-VST3.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
